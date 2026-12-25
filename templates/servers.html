@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servers | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">☁</span>
+            <h2>CloudOps <span>360</span></h2>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+   
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav> 
+        <div class="sidebar-footer">
+            <div class="profile-avatar">J</div>
+            <div class="profile-info">
+                <strong>Cloud Administrator</strong>
+                <span>Operations Team</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>Server Management</h1>
+                <p>View server information and infrastructure health</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="environment-badge">● LOCAL SYSTEM · LIVE</span>
+                <div class="admin-avatar">J</div>
+            </div>
+
+        </header>
+
+
+        <section class="servers-page">
+
+            <div class="server-heading">
+
+                <div>
+                    <span class="server-category">WORKSPACE / SERVERS</span>
+                    <h2>Server Overview</h2>
+                    <p>Monitoring your local Windows host</p>
+                </div>
+
+                <span class="system-status online-status">
+                    <span class="live-dot">●</span> {{ server.status }}
+                </span>
+
+            </div>
+
+
+            <!-- SERVER RESOURCE SUMMARY -->
+
+            <section class="server-summary">
+
+                <div class="server-card">
+                    <div class="server-card-label">CPU Utilization</div>
+
+                    <div class="server-card-value" id="serverCpu">
+                        {{ server.cpu }}%
+                    </div>
+
+                    <div class="server-card-subtitle">
+                        Current processor usage
+                    </div>
+                </div>
+
+
+                <div class="server-card">
+                    <div class="server-card-label">Memory Utilization</div>
+
+                    <div class="server-card-value" id="serverMemory">
+                        {{ server.memory }}%
+                    </div>
+
+                    <div class="server-card-subtitle">
+                        {{ server.memory_total }} GB total RAM
+                    </div>
+                </div>
+
+
+                <div class="server-card">
+                    <div class="server-card-label">Disk Utilization</div>
+
+                    <div class="server-card-value" id="serverDisk">
+                        {{ server.disk }}%
+                    </div>
+
+                    <div class="server-card-subtitle">
+                        {{ server.disk_used }} GB used
+                        of {{ server.disk_total }} GB
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- SERVER DETAILS -->
+
+            <section class="server-details">
+
+                <div class="server-details-panel">
+
+                    <h3>Host Information</h3>
+
+                    <div class="server-detail-row">
+                        <span>Hostname</span>
+                        <strong>{{ server.hostname }}</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>IP Address</span>
+                        <strong>{{ server.ip_address }}</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Operating System</span>
+                        <strong>{{ server.operating_system }}</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>OS Version</span>
+                        <strong>{{ server.os_version }}</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Processor</span>
+                        <strong>{{ server.processor }}</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="server-details-panel">
+
+                    <h3>Server Health</h3>
+
+                    <div class="server-detail-row">
+                        <span>Server Status</span>
+                        <strong class="online-status">● Online</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Monitoring</span>
+                        <strong class="online-status">Active</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Monitoring Source</span>
+                        <strong>Local Windows Host</strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Last Updated</span>
+                        <strong id="serverUpdated">
+                            {{ server.updated_at }}
+                        </strong>
+                    </div>
+
+                    <div class="server-detail-row">
+                        <span>Refresh Interval</span>
+                        <strong>5 seconds</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <p class="server-page-note">
+                Live resource metrics are collected from this computer
+                using Python psutil. This page is not connected to
+                AWS infrastructure.
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            CloudOps 360 · Server Management
+            <span>Local system monitoring · Live metrics</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- LIVE SERVER METRICS -->
+
+<script>
+    async function updateServerMetrics() {
+
+        try {
+
+            const response = await fetch("/api/metrics");
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve server metrics");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("serverCpu").textContent =
+                data.cpu.toFixed(1) + "%";
+
+            document.getElementById("serverMemory").textContent =
+                data.memory.toFixed(1) + "%";
+
+            document.getElementById("serverDisk").textContent =
+                data.disk.toFixed(1) + "%";
+
+            document.getElementById("serverUpdated").textContent =
+                data.timestamp;
+
+        } catch (error) {
+
+            console.error("Server monitoring error:", error);
+
+        }
+    }
+
+    updateServerMetrics();
+
+    setInterval(updateServerMetrics, 5000);
+
+</script>
+
+</body>
+</html>

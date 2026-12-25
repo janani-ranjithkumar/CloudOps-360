@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">☁</span>
+            <h2>CloudOps <span>360</span></h2>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+           
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">J</div>
+            <div class="profile-info">
+                <strong>Cloud Administrator</strong>
+                <span>Operations Team</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>System Monitoring</h1>
+                <p>Real-time infrastructure performance and health</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="environment-badge">● LOCAL SYSTEM · LIVE</span>
+                <div class="admin-avatar">J</div>
+            </div>
+
+        </header>
+
+
+        <section class="monitoring-page">
+
+            <div class="server-heading">
+
+                <div>
+                    <span class="server-category">WORKSPACE / MONITORING</span>
+                    <h2>Performance Overview</h2>
+                    <p>Live resource utilization from your Windows host</p>
+                </div>
+
+                <span class="system-status" id="monitoringStatus">
+                    ● Connecting...
+                </span>
+
+            </div>
+
+
+            <!-- RESOURCE SUMMARY -->
+
+            <section class="monitoring-summary">
+
+                <div class="metric-card">
+                    <div class="metric-card-label">CPU Utilization</div>
+                    <div class="metric-card-value" id="monitorCpu">--%</div>
+                    <div class="metric-card-status" id="monitorCpuStatus">
+                        Waiting for data
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-card-label">Memory Utilization</div>
+                    <div class="metric-card-value" id="monitorMemory">--%</div>
+                    <div class="metric-card-status" id="monitorMemoryStatus">
+                        Waiting for data
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-card-label">Disk Utilization</div>
+                    <div class="metric-card-value" id="monitorDisk">--%</div>
+                    <div class="metric-card-status" id="monitorDiskStatus">
+                        Waiting for data
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-card-label">Monitoring Status</div>
+                    <div class="metric-card-value" id="monitorConnection">--</div>
+                    <div class="metric-card-status" id="monitorLastUpdate">
+                        Waiting for connection
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PERFORMANCE CHARTS -->
+
+            <section class="monitoring-charts">
+
+                <div class="monitor-chart-panel">
+
+                    <div class="monitor-chart-heading">
+                        <div>
+                            <h3>CPU Performance</h3>
+                            <p>Processor usage over time</p>
+                        </div>
+
+                        <span class="monitor-chart-value" id="cpuLiveValue">
+                            --%
+                        </span>
+                    </div>
+
+                    <div class="monitor-chart-container">
+                        <canvas id="monitorCpuChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="monitor-chart-panel">
+
+                    <div class="monitor-chart-heading">
+                        <div>
+                            <h3>Memory Performance</h3>
+                            <p>RAM utilization over time</p>
+                        </div>
+
+                        <span class="monitor-chart-value" id="memoryLiveValue">
+                            --%
+                        </span>
+                    </div>
+
+                    <div class="monitor-chart-container">
+                        <canvas id="monitorMemoryChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NETWORK MONITORING -->
+
+            <section class="network-panel">
+
+                <div class="monitor-chart-heading">
+                    <div>
+                        <h3>Network Traffic</h3>
+                        <p>Live upload and download speed</p>
+                    </div>
+
+                    <span class="system-status">
+                        ● Network Monitoring
+                    </span>
+                </div>
+
+                <div class="network-speeds">
+
+                    <div class="network-speed-card">
+                        <span>↑ Upload Speed</span>
+                        <strong id="uploadSpeed">0 KB/s</strong>
+                    </div>
+
+                    <div class="network-speed-card">
+                        <span>↓ Download Speed</span>
+                        <strong id="downloadSpeed">0 KB/s</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <p class="monitoring-note">
+                Metrics are collected locally using Python psutil.
+                Charts show readings collected during this browser session.
+                Refresh interval: 5 seconds.
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            CloudOps 360 · Infrastructure Monitoring
+            <span>Local Windows host · Live monitoring</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- MONITORING PAGE JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+
+</body>
+</html>

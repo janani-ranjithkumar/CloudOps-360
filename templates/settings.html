@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>CloudOps <span>360</span></h2>
+            <p>Operations Center</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+
+
+        <div class="sidebar-footer">
+            <p>CloudOps 360</p>
+            <span>Local Monitoring System</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your monitoring configuration</p>
+            </div>
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+
+        </header>
+
+
+        <!-- SETTINGS CONTENT -->
+
+        <section class="settings-container">
+
+
+            <!-- SYSTEM CONFIGURATION -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <h2>System Configuration</h2>
+
+                    <p>
+                        General information about your monitoring application.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-grid">
+
+                    <div class="setting-card">
+
+                        <span>Application Name</span>
+
+                        <strong>CloudOps 360</strong>
+
+                    </div>
+
+
+                    <div class="setting-card">
+
+                        <span>Application Version</span>
+
+                        <strong>1.0.0</strong>
+
+                    </div>
+
+
+                    <div class="setting-card">
+
+                        <span>Monitoring Mode</span>
+
+                        <strong>Local System Monitoring</strong>
+
+                    </div>
+
+
+                    <div class="setting-card">
+
+                        <span>Backend Framework</span>
+
+                        <strong>Python Flask</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONITORING CONFIGURATION -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <h2>Monitoring Preferences</h2>
+
+                    <p>
+                        Current monitoring and data refresh configuration.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-list">
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Automatic Monitoring</h3>
+
+                            <p>
+                                Collect system performance metrics automatically.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value enabled">
+                            Enabled
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Dashboard Refresh Interval</h3>
+
+                            <p>
+                                Time between automatic dashboard updates.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value">
+                            5 Seconds
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Log Retention</h3>
+
+                            <p>
+                                Maximum number of system log entries stored.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value">
+                            200 Logs
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Alert History</h3>
+
+                            <p>
+                                Maximum number of historical alert entries.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value">
+                            50 Records
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ALERT THRESHOLDS -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <h2>Alert Threshold Configuration</h2>
+
+                    <p>
+                        Current warning and critical thresholds used by the backend.
+                    </p>
+
+                </div>
+
+
+                <div class="threshold-table-wrapper">
+
+                    <table class="threshold-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Resource</th>
+
+                                <th>Warning Threshold</th>
+
+                                <th>Critical Threshold</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>CPU Utilization</td>
+
+                                <td>80%</td>
+
+                                <td>90%</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Memory Utilization</td>
+
+                                <td>85%</td>
+
+                                <td>95%</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Disk Space</td>
+
+                                <td>90%</td>
+
+                                <td>95%</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATA AND PRIVACY -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <h2>Data and Privacy</h2>
+
+                    <p>
+                        Information about monitoring data collection.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-list">
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Data Source</h3>
+
+                            <p>
+                                System metrics are collected using Python psutil.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value">
+                            Local Machine
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>Cloud Integration</h3>
+
+                            <p>
+                                AWS CloudWatch integration is not currently configured.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value disabled">
+                            Not Connected
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <h3>External Data Sharing</h3>
+
+                            <p>
+                                This application does not intentionally send
+                                monitoring metrics to an external monitoring service.
+                            </p>
+
+                        </div>
+
+                        <span class="setting-value enabled">
+                            Not Configured
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT APPLICATION -->
+
+            <div class="settings-section">
+
+                <div class="section-heading">
+
+                    <h2>About CloudOps 360</h2>
+
+                    <p>
+                        Project information.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h3>CloudOps 360</h3>
+
+                    <p>
+                        A local system monitoring and cloud operations
+                        dashboard designed to observe system performance,
+                        detect resource utilization issues, track alerts,
+                        manage incidents and maintain system logs.
+                    </p>
+
+                    <div class="about-tags">
+
+                        <span>Python</span>
+
+                        <span>Flask</span>
+
+                        <span>JavaScript</span>
+
+                        <span>Chart.js</span>
+
+                        <span>psutil</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

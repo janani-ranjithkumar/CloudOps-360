@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">☁</span>
+            <h2>CloudOps <span>360</span></h2>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+          
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+        <div class="sidebar-footer">
+            <div class="profile-avatar">J</div>
+            <div class="profile-info">
+                <strong>Cloud Administrator</strong>
+                <span>Operations Team</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>Alert Management</h1>
+                <p>Monitor, investigate and track infrastructure alerts</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="environment-badge">● LOCAL SYSTEM · LIVE</span>
+                <div class="admin-avatar">J</div>
+            </div>
+
+        </header>
+
+
+        <section class="alerts-page">
+
+            <!-- PAGE HEADING -->
+
+            <div class="server-heading">
+
+                <div>
+                    <span class="server-category">WORKSPACE / ALERTS</span>
+                    <h2>Alerts Center</h2>
+                    <p>Real-time resource alerts and alert history</p>
+                </div>
+
+                <span class="system-status" id="alertConnectionStatus">
+                    ● Connecting...
+                </span>
+
+            </div>
+
+
+            <!-- ALERT SUMMARY -->
+
+            <section class="alert-summary">
+
+                <div class="alert-summary-card">
+                    <span>Total Alerts</span>
+                    <strong id="totalAlerts">0</strong>
+                    <small>Recorded alerts</small>
+                </div>
+
+                <div class="alert-summary-card">
+                    <span>Active Alerts</span>
+                    <strong id="activeAlerts">0</strong>
+                    <small>Currently unresolved</small>
+                </div>
+
+                <div class="alert-summary-card">
+                    <span>Critical Alerts</span>
+                    <strong id="criticalAlerts">0</strong>
+                    <small>Requires attention</small>
+                </div>
+
+                <div class="alert-summary-card">
+                    <span>Resolved Alerts</span>
+                    <strong id="resolvedAlerts">0</strong>
+                    <small>Recovered resources</small>
+                </div>
+
+            </section>
+
+
+            <!-- ALERT FILTERS -->
+
+            <section class="alert-controls">
+
+                <div class="alert-controls-heading">
+                    <div>
+                        <h3>Alert History</h3>
+                        <p>View and filter infrastructure events</p>
+                    </div>
+
+                    <span id="alertLastUpdated">
+                        Last updated: Waiting...
+                    </span>
+                </div>
+
+                <div class="alert-filters">
+
+                    <input
+                        type="text"
+                        id="alertSearch"
+                        placeholder="Search alerts..."
+                    >
+
+                    <select id="severityFilter">
+                        <option value="all">All Severities</option>
+                        <option value="Critical">Critical</option>
+                        <option value="Warning">Warning</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <select id="metricFilter">
+                        <option value="all">All Resources</option>
+                        <option value="cpu">CPU</option>
+                        <option value="memory">Memory</option>
+                        <option value="disk">Disk</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERT TABLE -->
+
+            <section class="alert-table-panel">
+
+                <div class="alert-table-wrapper">
+
+                    <table class="alert-table">
+
+                        <thead>
+                            <tr>
+                                <th>Alert ID</th>
+                                <th>Alert Details</th>
+                                <th>Resource</th>
+                                <th>Severity</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alertTableBody">
+
+                            <tr>
+                                <td colspan="7">
+                                    Loading alerts...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="alert-empty-state" id="alertEmptyState" hidden>
+                    <h3>No alerts found</h3>
+                    <p>There are no alerts matching your filters.</p>
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION NOTE -->
+
+            <p class="alerts-note">
+                Alerts are generated automatically when CPU, memory or disk
+                utilization crosses configured thresholds.
+                Data is collected locally using Python psutil.
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            CloudOps 360 · Alert Management
+            <span>Local Windows host · Live monitoring</span>
+        </footer>
+
+    </main>
+
+</div>
+<!-- ALERT MANAGEMENT JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+</body>
+</html>

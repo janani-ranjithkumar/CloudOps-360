@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudOps 360 | Infrastructure Control</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">☁</span>
+            <h2>CloudOps <span>360</span></h2>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+      <nav class="navigation">
+    
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+
+</nav>
+
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">J</div>
+            <div class="profile-info">
+                <strong>Cloud Administrator</strong>
+                <span>Operations Team</span>
+            </div>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h1>Infrastructure Overview</h1>
+                <p>Monitor and manage your cloud environment</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="environment-badge">● SIMULATED ENVIRONMENT</span>
+                <button class="icon-button">♧</button>
+                <div class="admin-avatar">J</div>
+            </div>
+        </header>
+
+
+        <section class="server-heading">
+            <div>
+                <span class="server-category">CLOUD INFRASTRUCTURE / OVERVIEW</span>
+                <h2>Cloud Environment</h2>
+                <p>Virtual server monitoring workspace</p>
+            </div>
+
+            <span class="system-status">● All Systems Operational</span>
+        </section>
+
+
+        <section class="overview-grid">
+
+            <div class="panel ip-panel">
+                <div class="panel-heading">
+                    <h3>Server Information</h3>
+                    <span class="more-button">•••</span>
+                </div>
+
+                <div class="ip-address">192.168.1.10</div>
+                <p class="muted-text">Primary private IP address</p>
+
+                <div class="panel-divider"></div>
+
+                <div class="info-row">
+                    <span>Instance ID</span>
+                    <strong>i-cloudops-001</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Region</span>
+                    <strong>ap-south-1</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Instance Type</span>
+                    <strong>General Purpose</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Server Status</span>
+                    <strong class="success-text">Running</strong>
+                </div>
+            </div>
+
+
+            <div class="right-overview">
+
+                <div class="panel configuration-panel">
+                    <div class="panel-heading">
+                        <h3>Server Configuration</h3>
+                        <span class="more-button">•••</span>
+                    </div>
+
+                    <div class="configuration-grid">
+                        <div class="config-item">
+                            <span class="config-icon">▦</span>
+                            <div><small>Processor</small><strong>2 vCPU</strong></div>
+                        </div>
+
+                        <div class="config-item">
+                            <span class="config-icon">▤</span>
+                            <div><small>Memory</small><strong>8 GB RAM</strong></div>
+                        </div>
+
+                        <div class="config-item">
+                            <span class="config-icon">▣</span>
+                            <div><small>SSD Storage</small><strong>100 GB</strong></div>
+                        </div>
+
+                        <div class="config-item">
+                            <span class="config-icon">◈</span>
+                            <div><small>Network</small><strong>1 Gbps</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="panel resources-panel">
+                    <div class="panel-heading">
+                        <h3>Resource Utilization</h3>
+                        <span class="muted-text">Current usage</span>
+                    </div>
+
+                    <div class="resource-grid">
+
+                        <div class="resource-item">
+                            <div class="resource-ring cpu-ring" id="cpuRing">
+                                <span id="cpuValue">67%</span>
+                            </div>
+                            <div><small>CPU</small><strong id="cpuStatus">Normal</strong></div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-ring memory-ring" id="memoryRing">
+                                <span id="memoryValue">54%</span>
+                            </div>
+                            <div><small>Memory</small><strong id="memoryStatus">Normal</strong></div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-ring disk-ring">
+                                <span>25%</span>
+                            </div>
+                            <div><small>Disk</small><strong>Healthy</strong></div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-ring network-ring">
+                                <span>38%</span>
+                            </div>
+                            <div><small>Network</small><strong>Stable</strong></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="charts-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>CPU Performance</h3>
+                        <span class="muted-text">Processor utilization</span>
+                    </div>
+                    <span class="chart-value" id="cpuChartValue">67%</span>
+                </div>
+
+                <div class="chart-placeholder">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+
+                <div class="chart-footer">
+                    <span>Recent readings</span>
+                    <span class="success-text">● Simulated data</span>
+                </div>
+            </div>
+
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Memory Performance</h3>
+                        <span class="muted-text">RAM utilization</span>
+                    </div>
+                    <span class="chart-value" id="memoryChartValue">54%</span>
+                </div>
+
+                <div class="chart-placeholder">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+
+                <div class="chart-footer">
+                    <span>Recent readings</span>
+                    <span class="success-text">● Simulated data</span>
+                </div>
+            </div>
+
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Storage Usage</h3>
+                        <span class="muted-text">Disk allocation</span>
+                    </div>
+                    <span class="chart-value">25 GB / 100 GB</span>
+                </div>
+
+                <div class="storage-list">
+                    <div class="storage-row">
+                        <span>Application</span>
+                        <div class="storage-track"><div class="storage-fill app-fill"></div></div>
+                        <strong>80%</strong>
+                    </div>
+
+                    <div class="storage-row">
+                        <span>Database</span>
+                        <div class="storage-track"><div class="storage-fill database-fill"></div></div>
+                        <strong>65%</strong>
+                    </div>
+
+                    <div class="storage-row">
+                        <span>Logs</span>
+                        <div class="storage-track"><div class="storage-fill logs-fill"></div></div>
+                        <strong>30%</strong>
+                    </div>
+
+                    <div class="storage-row">
+                        <span>Backups</span>
+                        <div class="storage-track"><div class="storage-fill backup-fill"></div></div>
+                        <strong>45%</strong>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Network Traffic</h3>
+                        <span class="muted-text">Inbound / Outbound</span>
+                    </div>
+                    <span class="chart-value">38 Mbps</span>
+                </div>
+
+                <div class="bandwidth-bars">
+                    <span style="height:35%"></span>
+                    <span style="height:55%"></span>
+                    <span style="height:42%"></span>
+                    <span style="height:70%"></span>
+                    <span style="height:48%"></span>
+                    <span style="height:85%"></span>
+                    <span style="height:62%"></span>
+                    <span style="height:45%"></span>
+                    <span style="height:75%"></span>
+                    <span style="height:58%"></span>
+                    <span style="height:90%"></span>
+                    <span style="height:65%"></span>
+                    <span style="height:78%"></span>
+                    <span style="height:50%"></span>
+                </div>
+
+                <div class="chart-footer">
+                    <span>Network activity</span>
+                    <span class="success-text">● Stable connection</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="bottom-grid">
+
+            <!-- DYNAMIC ALERTS -->
+            <div class="panel alerts-panel">
+                <div class="panel-heading">
+                    <h3>Recent Alerts</h3>
+                    <a href="#">View all</a>
+                </div>
+
+                <div id="alertsList">
+                    <p class="muted-text">Waiting for monitoring data...</p>
+                </div>
+            </div>
+
+
+            <!-- DYNAMIC INCIDENTS -->
+            <div class="panel incidents-panel">
+                <div class="panel-heading">
+                    <h3>Recent Incidents</h3>
+                    <a href="#">View all</a>
+                </div>
+
+                <div id="incidentsList">
+                    <p class="muted-text">Waiting for monitoring data...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            CloudOps 360 · Cloud Operations Dashboard
+            <span>Monitoring data is collected from the local system</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

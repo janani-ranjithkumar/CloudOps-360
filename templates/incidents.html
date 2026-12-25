@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidents | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>CloudOps <span>360</span></h2>
+            <p>Cloud Operations Center</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section">MAIN MENU</p>
+
+          
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+    
+
+        <div class="sidebar-footer">
+            <div class="system-indicator"></div>
+            <span>Local Monitoring Active</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">CloudOps 360 / Incidents</p>
+                <h2>Incident Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Incidents</h1>
+                    <p>
+                        Track, investigate and manage critical system events.
+                    </p>
+                </div>
+
+                <div class="incident-live-status"
+                     id="incidentConnectionStatus">
+                    ● Connecting...
+                </div>
+
+            </div>
+
+
+            <!-- INCIDENT SUMMARY -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Incidents</p>
+                        <h2 id="totalIncidents">0</h2>
+                    </div>
+                    <div class="stat-icon">▤</div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Open Incidents</p>
+                        <h2 id="openIncidents">0</h2>
+                    </div>
+                    <div class="stat-icon">⚠</div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Critical Incidents</p>
+                        <h2 id="criticalIncidents">0</h2>
+                    </div>
+                    <div class="stat-icon">!</div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Resolved Incidents</p>
+                        <h2 id="resolvedIncidents">0</h2>
+                    </div>
+                    <div class="stat-icon">✓</div>
+                </div>
+
+            </div>
+
+
+            <!-- INCIDENT TABLE -->
+            <div class="content-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Incident Records</h3>
+                        <p>Review and monitor system incidents.</p>
+                    </div>
+
+                    <span class="last-updated"
+                          id="incidentLastUpdated">
+                        Last updated: --
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-bar">
+
+                    <input
+                        type="text"
+                        id="incidentSearch"
+                        placeholder="Search incidents..."
+                    >
+
+                    <select id="incidentSeverityFilter">
+                        <option value="all">All Severities</option>
+                        <option value="Critical">Critical</option>
+                        <option value="Warning">Warning</option>
+                    </select>
+
+                    <select id="incidentStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Investigating">Investigating</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <select id="incidentMetricFilter">
+                        <option value="all">All Resources</option>
+                        <option value="cpu">CPU</option>
+                        <option value="memory">Memory</option>
+                        <option value="disk">Disk</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Incident ID</th>
+                                <th>Incident Details</th>
+                                <th>Resource</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Resolved At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="incidentTableBody">
+                            <!-- Incident records loaded using JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state"
+                         id="incidentEmptyState"
+                         hidden>
+
+                        <div class="empty-state-icon">✓</div>
+
+                        <h3>No incidents found</h3>
+
+                        <p>
+                            There are currently no incidents matching your filters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION PANEL -->
+            <div class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Incident Management Overview</h3>
+                        <p>How CloudOps 360 handles critical system events.</p>
+                    </div>
+                </div>
+
+                <div class="incident-info-grid">
+
+                    <div class="incident-info-item">
+                        <h4>01. Detection</h4>
+                        <p>
+                            System metrics are continuously checked against
+                            configured thresholds.
+                        </p>
+                    </div>
+
+                    <div class="incident-info-item">
+                        <h4>02. Investigation</h4>
+                        <p>
+                            Critical conditions are recorded as incidents
+                            for investigation.
+                        </p>
+                    </div>
+
+                    <div class="incident-info-item">
+                        <h4>03. Resolution</h4>
+                        <p>
+                            Incidents are marked resolved when the critical
+                            condition is no longer present.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="page-note">
+                CloudOps 360 currently monitors local system resources
+                using Python psutil. This is not an AWS CloudWatch integration.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="{{ url_for('static', filename='js/incidents.js') }}"></script>
+</body>
+</html>

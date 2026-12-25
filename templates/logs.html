@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>CloudOps <span>360</span></h2>
+            <p>Cloud Operations Center</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section">MAIN MENU</p>
+
+            
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+
+        <div class="sidebar-footer">
+            <div class="system-indicator"></div>
+            <span>Local Monitoring Active</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">CloudOps 360 / Logs</p>
+                <h2>System Log Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>System Logs</h1>
+                    <p>
+                        Monitor system events, errors and operational activities.
+                    </p>
+                </div>
+
+                <div id="logConnectionStatus">
+                    ● Connecting...
+                </div>
+
+            </div>
+
+
+            <!-- LOG SUMMARY -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Logs</p>
+                        <h2 id="totalLogs">0</h2>
+                    </div>
+                    <div class="stat-icon">▤</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Errors</p>
+                        <h2 id="errorLogs">0</h2>
+                    </div>
+                    <div class="stat-icon">!</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Warnings</p>
+                        <h2 id="warningLogs">0</h2>
+                    </div>
+                    <div class="stat-icon">⚠</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Information</p>
+                        <h2 id="infoLogs">0</h2>
+                    </div>
+                    <div class="stat-icon">ⓘ</div>
+                </div>
+
+            </div>
+
+
+            <!-- LOG TABLE -->
+            <div class="content-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Event Log Explorer</h3>
+                        <p>Review recorded system events.</p>
+                    </div>
+
+                    <span id="logLastUpdated">
+                        Last updated: --
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-bar">
+
+                    <input
+                        type="text"
+                        id="logSearch"
+                        placeholder="Search logs..."
+                    >
+
+                    <select id="logSeverityFilter">
+                        <option value="all">All Severities</option>
+                        <option value="ERROR">Error</option>
+                        <option value="WARNING">Warning</option>
+                        <option value="INFO">Information</option>
+                    </select>
+
+                    <select id="logResourceFilter">
+                        <option value="all">All Resources</option>
+                        <option value="CPU">CPU</option>
+                        <option value="MEMORY">Memory</option>
+                        <option value="DISK">Disk</option>
+                        <option value="SYSTEM">System</option>
+                        <option value="NETWORK">Network</option>
+                    </select>
+
+                </div>
+
+
+                <!-- LOG TABLE -->
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Log ID</th>
+                                <th>Timestamp</th>
+                                <th>Severity</th>
+                                <th>Resource</th>
+                                <th>Event Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="logTableBody">
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state"
+                         id="logEmptyState"
+                         hidden>
+
+                        <div class="empty-state-icon">▤</div>
+
+                        <h3>No logs found</h3>
+
+                        <p>
+                            No system events match your current filters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION PANEL -->
+            <div class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Understanding System Logs</h3>
+                        <p>Different levels of operational events.</p>
+                    </div>
+                </div>
+
+                <div class="incident-info-grid">
+
+                    <div class="incident-info-item">
+                        <h4>ERROR</h4>
+                        <p>
+                            Records failures or unexpected system conditions
+                            requiring attention.
+                        </p>
+                    </div>
+
+                    <div class="incident-info-item">
+                        <h4>WARNING</h4>
+                        <p>
+                            Identifies unusual conditions that may become
+                            problems if ignored.
+                        </p>
+                    </div>
+
+                    <div class="incident-info-item">
+                        <h4>INFO</h4>
+                        <p>
+                            Records normal system operations and activities.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="page-note">
+                Logs are generated by the CloudOps 360 local monitoring
+                application. They are not AWS CloudWatch logs.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="{{ url_for('static', filename='js/logs.js') }}"></script>
+</body>
+</html>

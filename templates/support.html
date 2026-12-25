@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | CloudOps 360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>CloudOps <span>360</span></h2>
+            <p>Operations Center</p>
+        </div>
+
+        <nav class="navigation">
+            
+<nav class="navigation">
+    <a href="{{ url_for('home') }}"
+       class="nav-link {{ 'active' if active_page == 'home' else '' }}">
+        ◫ Dashboard
+    </a>
+
+    <a href="{{ url_for('servers') }}"
+       class="nav-link {{ 'active' if active_page == 'servers' else '' }}">
+        ▣ Servers
+    </a>
+
+    <a href="{{ url_for('monitoring') }}"
+       class="nav-link {{ 'active' if active_page == 'monitoring' else '' }}">
+        ◉ Monitoring
+    </a>
+
+    <a href="{{ url_for('alerts') }}"
+       class="nav-link {{ 'active' if active_page == 'alerts' else '' }}">
+        ♧ Alerts
+    </a>
+
+    <a href="{{ url_for('incidents') }}"
+       class="nav-link {{ 'active' if active_page == 'incidents' else '' }}">
+        ⚠ Incidents
+    </a>
+
+    <a href="{{ url_for('logs') }}"
+       class="nav-link {{ 'active' if active_page == 'logs' else '' }}">
+        ▧ Logs
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="nav-link {{ 'active' if active_page == 'settings' else '' }}">
+        ⚙ Settings
+    </a>
+
+    <a href="{{ url_for('support') }}"
+       class="nav-link {{ 'active' if active_page == 'support' else '' }}">
+        ◈ Support
+    </a>
+</nav>
+  <div class="sidebar-footer">
+            <p>CloudOps 360</p>
+            <span>Version 1.0.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Support Center</h1>
+                <p>Help and information about CloudOps 360</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Local Monitoring Active
+            </div>
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="page-intro">
+            <h2>How can we help you?</h2>
+            <p>
+                Find information about monitoring, alerts,
+                incidents and system operations.
+            </p>
+        </section>
+
+
+        <!-- SUPPORT OVERVIEW -->
+        <section class="support-grid">
+
+            <div class="support-card">
+                <div class="support-icon">◉</div>
+                <h3>System Monitoring</h3>
+                <p>
+                    Monitor CPU, memory, disk usage and network
+                    activity from your local machine.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">♧</div>
+                <h3>Alert Management</h3>
+                <p>
+                    Understand warning and critical alerts
+                    generated when resource thresholds are exceeded.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">⚠</div>
+                <h3>Incident Management</h3>
+                <p>
+                    Review critical incidents and track
+                    their resolution status.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">▧</div>
+                <h3>System Logs</h3>
+                <p>
+                    Review recorded system events, warnings
+                    and operational activity.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- TROUBLESHOOTING -->
+        <section class="support-section">
+
+            <div class="section-heading">
+                <h2>Common Troubleshooting</h2>
+                <p>Basic guidance for common monitoring situations.</p>
+            </div>
+
+            <div class="troubleshooting-list">
+
+                <div class="troubleshooting-item">
+                    <h3>CPU usage is high</h3>
+                    <p>
+                        Check running processes and identify
+                        applications consuming excessive CPU resources.
+                    </p>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <h3>Memory utilization is high</h3>
+                    <p>
+                        Review memory-consuming applications and
+                        close unnecessary processes where appropriate.
+                    </p>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <h3>Disk utilization is high</h3>
+                    <p>
+                        Check available storage and identify
+                        unnecessary files or applications.
+                    </p>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <h3>Dashboard data is not updating</h3>
+                    <p>
+                        Check whether the Flask application is running
+                        and refresh the dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+        <section class="support-section">
+
+            <div class="section-heading">
+                <h2>Project Information</h2>
+                <p>Technical details about this monitoring platform.</p>
+            </div>
+
+            <div class="support-info-grid">
+
+                <div class="info-card">
+                    <span>Application</span>
+                    <h3>CloudOps 360</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>Version</span>
+                    <h3>1.0.0</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>Backend</span>
+                    <h3>Python Flask</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>Monitoring Source</span>
+                    <h3>Local System (psutil)</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTICE -->
+        <section class="support-notice">
+
+            <h3>Important Notice</h3>
+
+            <p>
+                CloudOps 360 currently collects monitoring metrics
+                from the local machine where the application runs.
+                AWS CloudWatch and external cloud infrastructure
+                are not currently connected.
+            </p>
+
+        </section>
+
+
+        <footer class="page-footer">
+            CloudOps 360 | Support Center | Version 1.0.0
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
